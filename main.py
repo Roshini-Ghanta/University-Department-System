@@ -1,19 +1,18 @@
-''' University Department System Management'''
-'''Author: Roshini Ghanta 
-   Student ID: GH1060113'''
+""" University Department System Management
+Author: Roshini Ghanta 
+Student ID: GH1060113 """
 
-import Uni_sys_classes as uni
 
 # MAIN FUNCTION
+import Uni_sys_classes as uni
 def main():
     """ This function has the menu to execute different methods in classes """
-    student_implementer = uni.Student()   # Making instanc objects
+    student_implementer = uni.Student()   # Making instance objects
     course_implementer = uni.Course()
     instructor_implementer = uni.Instructor()
     enrollment_implementer = uni.Enrollment()
 
     while True:
-
         print("Welcome!")
         print('############ University Management System Menu ###########')
         print('1. Register a Student')
@@ -36,16 +35,16 @@ def main():
         print('18. Check if you passed a course')
         print('19. Graduate a student')
         print('20. End')
-        
-        choice= input('Enter your choice(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20):')
+
+        choice = input(
+            'Enter your choice(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20):')
 
         if choice == '1':
-            
             first_name = input('Enter your first name:')
             last_name = input('Enter your last name:')
 
             try:
-                age= int(input('Enter your age:'))
+                age = int(input('Enter your age:'))
                 if not uni.Student.verify_age(age):
                     print('Please enter a valid age!')
                     continue    # Jumps back to menu
@@ -53,28 +52,31 @@ def main():
                 print("Please enter number only.")
                 continue
 
-            ID_number= input('Enter your ID number (starts with GH):')
-            if not uni.Student.verify_student_number(ID_number):
+            id_number = input('Enter your ID number (starts with GH):')
+            if not uni.Student.verify_student_number(id_number):
                 print('Please enter a valid student number!')
                 continue
 
-            email_address= input('Enter your email address:')
+            email_address = input('Enter your email address:')
             if not uni.Student.verify_student_email(email_address):
                 print('Please enter a valid email address!')
                 continue
 
-            student= uni.Student(first_name,last_name,age,ID_number,email_address)
-            student.register_student(first_name,last_name,age,ID_number,email_address)
+            student = uni.Student(first_name, last_name,
+                                  age, id_number, email_address)
+            student.register_student(
+                first_name, last_name, age, id_number, email_address)
             print('Student registered.')
 
-        if choice == '2':  
+        elif choice == '2':
             uni.Student.display_students()
 
-        if choice == '3':
-            student_name = input('Enter the full name of student you want to unregister:')
-            student_implementer.Unregister_student(student_name)
+        elif choice == '3':
+            student_name = input(
+                'Enter the full name of student you want to unregister:')
+            student_implementer.unregister_student(student_name)
 
-        if choice == '4':
+        elif choice == '4':
             try:
                 course_code = int(input('Enter a course code: '))
                 if not uni.Course.verify_course_code(course_code):
@@ -88,32 +90,27 @@ def main():
                 continue
 
             course = uni.Course(course_code, course_name, credits)
-            course.register_courses(course_code,course_name,credits)
+            course.register_courses(course_code, course_name, credits)
 
-        if choice == '5':
+        elif choice == '5':
             uni.Course.display_courses()
 
-        if choice == '6':
-
+        elif choice == '6':
             removed_course = input('Enter the course you want to remove')
             course_implementer.remove_course(removed_course)
 
-
-        if choice == '7':
-
-            student_number= input('Please enter your student number:')
+        elif choice == '7':
+            student_number = input('Please enter your student number:')
             course_implementer.check_student_number(student_number)
 
-        if choice == '8':
+        elif choice == '8':
             uni.Course.display_chosen_courses()
 
-        if choice == '9':
-
-            student_number= input('Please enter your student number:')
+        elif choice == '9':
+            student_number = input('Please enter your student number:')
             course_implementer.unselect_course(student_number)
 
-        if choice == '10':
-
+        elif choice == '10':
             fname = input('Enter the first name:')
             lname = input('Enter the last name:')
 
@@ -127,48 +124,55 @@ def main():
                 print('Please enter a valid ID.')
                 continue
 
-            instructor = uni.Instructor(fname,lname,prof_id,prof_email)
-            instructor.register_prof(fname,lname,prof_id,prof_email)
+            instructor = uni.Instructor(fname, lname, prof_id, prof_email)
+            instructor.register_prof(fname, lname, prof_id, prof_email)
 
-        if choice == '11':
+        elif choice == '11':
             instructor_implementer.display_professors()
 
-        if choice == '12':
-            prof_name = input('Enter the full name of professor you want to unregister: ')
+        elif choice == '12':
+            prof_name = input(
+                'Enter the full name of professor you want to unregister: ')
             instructor_implementer.remove_professor(prof_name)
 
-        if choice == '13':
+        elif choice == '13':
             professor_name = input('Enter the professor full name:')
-            class_name = input('Enter the course you want this professor assigned in:')
-            instructor_implementer.assign_course(professor_name,class_name)
+            class_name = input(
+                'Enter the course you want this professor assigned in:')
+            instructor_implementer.assign_course(professor_name, class_name)
 
-        if choice == '14':
+        elif choice == '14':
             instructor_implementer.display_assigned_courses()
 
-        if choice == '15':
+        elif choice == '15':
             prof_name = input('Enter the full name of professor:')
             course_name = input('Enter the course name:')
-            instructor_implementer.remove_assigned_courses(prof_name,course_name)
+            instructor_implementer.remove_assigned_courses(
+                prof_name, course_name)
 
-        if choice == '16':
+        elif choice == '16':
             student_id = input('Please enter your student number:')
-            course_name = input('Please enter the course you have registered in:')
-            enrollment_implementer.check_student_in_course(student_id,course_name)
+            course_name = input(
+                'Please enter the course you have registered in:')
+            enrollment_implementer.check_student_in_course(
+                student_id, course_name)
 
-        if choice == '17':
+        elif choice == '17':
             enrollment_implementer.display_register_student_with_grade()
 
-        if choice == '18':
+        elif choice == '18':
             full_name = input('Please enter your full name:')
             enrollment_implementer.check_student_passed(full_name)
 
-        if choice == '19':
-            full_name = input('Please enter the full name of a student that you want to graduate:')
+        elif choice == '19':
+            full_name = input(
+                'Please enter the full name of a student that you want to graduate:')
             enrollment_implementer.graduate_student(full_name)
 
-        if choice == '20':
-            print ('############# Thank you ####################')
+        elif choice == '20':
+            print('############# Thank you ####################')
             break
 
+
 if __name__ == '__main__':
-    main() 
+    main()
