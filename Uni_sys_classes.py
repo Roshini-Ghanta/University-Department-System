@@ -1,4 +1,4 @@
-""" University Department System Management
+""" University Department System
 Author: Roshini Ghanta 
 Student ID: GH1060113 """
 

@@ -1,4 +1,4 @@
-""" University Department System Management
+""" University Department System
 Author: Roshini Ghanta 
 Student ID: GH1060113 """
 
@@ -14,7 +14,7 @@ def main():
 
     while True:
         print("Welcome!")
-        print('############ University Management System Menu ###########')
+        print('############ University Department System Menu ###########')
         print('1. Register a Student')
         print('2. Display student data')
         print('3. Unregister a student')
