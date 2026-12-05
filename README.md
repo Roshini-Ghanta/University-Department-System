@@ -23,8 +23,10 @@ cd University-Department-System
 
 3. *Run the main program.*
 ```bash
-python main.py (use python3 main.py for macOS/Linux)
+python main.py
 ```
+*(Use `python3 main.py` for macOS/Linux)*
+
 
 ## Example usage
 **After running the main file, you will be presented with the following menu:-** 
