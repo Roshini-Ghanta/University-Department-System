@@ -1,0 +1,2 @@
+{1234: {'name': 'python', 'credits': 5}}
+{9087: {'name': 'computer', 'credits': 3}}

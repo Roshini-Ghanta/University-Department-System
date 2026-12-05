@@ -37,27 +37,27 @@ def main():
         print('20. End')
 
         choice = input(
-            'Enter your choice(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20):')
+            'Enter your choice(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20): ')
 
         if choice == '1':
-            first_name = input('Enter your first name:')
-            last_name = input('Enter your last name:')
+            first_name = input('Enter your first name: ')
+            last_name = input('Enter your last name: ')
 
             try:
-                age = int(input('Enter your age:'))
+                age = int(input('Enter your age: '))
                 if not uni.Student.verify_age(age):
                     print('Please enter a valid age!')
                     continue    # Jumps back to menu
             except ValueError:
-                print("Please enter number only.")
+                print("Please enter a number only.")
                 continue
 
-            id_number = input('Enter your ID number (starts with GH):')
+            id_number = input('Enter your ID number (starts with GH): ')
             if not uni.Student.verify_student_number(id_number):
                 print('Please enter a valid student number!')
                 continue
 
-            email_address = input('Enter your email address:')
+            email_address = input('Enter your email address: ')
             if not uni.Student.verify_student_email(email_address):
                 print('Please enter a valid email address!')
                 continue
@@ -73,7 +73,7 @@ def main():
 
         elif choice == '3':
             student_name = input(
-                'Enter the full name of student you want to unregister:')
+                'Enter the full name of student you want to unregister: ')
             student_implementer.unregister_student(student_name)
 
         elif choice == '4':
@@ -91,41 +91,43 @@ def main():
 
             course = uni.Course(course_code, course_name, credits)
             course.register_courses(course_code, course_name, credits)
+            print('Course added to course file.')
 
         elif choice == '5':
             uni.Course.display_courses()
 
         elif choice == '6':
-            removed_course = input('Enter the course you want to remove')
+            removed_course = input('Enter the course you want to remove: ')
             course_implementer.remove_course(removed_course)
 
         elif choice == '7':
-            student_number = input('Please enter your student number:')
+            student_number = input('Please enter your student number: ')
             course_implementer.check_student_number(student_number)
 
         elif choice == '8':
             uni.Course.display_chosen_courses()
 
         elif choice == '9':
-            student_number = input('Please enter your student number:')
+            student_number = input('Please enter your student number: ')
             course_implementer.unselect_course(student_number)
 
         elif choice == '10':
-            fname = input('Enter the first name:')
-            lname = input('Enter the last name:')
+            fname = input('Enter the first name: ')
+            lname = input('Enter the last name: ')
 
-            prof_email = input('Enter the email address:')
+            prof_email = input('Enter the email address: ')
             if not uni.Instructor.verify_email(prof_email):
                 print('Please enter a valid email.')
                 continue
 
-            prof_id = input('Enter the professor ID (start with PROF):')
+            prof_id = input('Enter the professor ID (start with PROF): ')
             if not uni.Instructor.verify_prof_id(prof_id):
                 print('Please enter a valid ID.')
                 continue
 
             instructor = uni.Instructor(fname, lname, prof_id, prof_email)
             instructor.register_prof(fname, lname, prof_id, prof_email)
+            print('Professor registered.')
 
         elif choice == '11':
             instructor_implementer.display_professors()
@@ -136,24 +138,24 @@ def main():
             instructor_implementer.remove_professor(prof_name)
 
         elif choice == '13':
-            professor_name = input('Enter the professor full name:')
+            professor_name = input('Enter the professor full name: ')
             class_name = input(
-                'Enter the course you want this professor assigned in:')
+                'Enter the course you want this professor assigned in: ')
             instructor_implementer.assign_course(professor_name, class_name)
 
         elif choice == '14':
             instructor_implementer.display_assigned_courses()
 
         elif choice == '15':
-            prof_name = input('Enter the full name of professor:')
-            course_name = input('Enter the course name:')
+            prof_name = input('Enter the full name of professor: ')
+            course_name = input('Enter the course name: ')
             instructor_implementer.remove_assigned_courses(
                 prof_name, course_name)
 
         elif choice == '16':
-            student_id = input('Please enter your student number:')
+            student_id = input('Please enter your student number: ')
             course_name = input(
-                'Please enter the course you have registered in:')
+                'Please enter the course you have registered in: ')
             enrollment_implementer.check_student_in_course(
                 student_id, course_name)
 
@@ -161,12 +163,12 @@ def main():
             enrollment_implementer.display_register_student_with_grade()
 
         elif choice == '18':
-            full_name = input('Please enter your full name:')
+            full_name = input('Please enter your full name: ')
             enrollment_implementer.check_student_passed(full_name)
 
         elif choice == '19':
             full_name = input(
-                'Please enter the full name of a student that you want to graduate:')
+                'Please enter the full name of a student that you want to graduate: ')
             enrollment_implementer.graduate_student(full_name)
 
         elif choice == '20':

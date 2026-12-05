@@ -64,8 +64,7 @@ class Student:
         }
 
         with open("student_info.txt", "a") as file:
-            # \n makes sure new details go to next line
-            file.write(str(self.students) + "\n")
+            file.write(str(self.students) + "\n")  # \n makes sure new details go to next line
 
     # METHOD FOR GENERATING FULL NAME
     def full_name(self, fname, lname):
@@ -91,7 +90,7 @@ class Student:
     # METHOD FOR REMOVING STORED DATA
     def unregister_student(self, student_name):
         """ This method unregisters a student of user's choice """
-        found = False       # False because name isn't found yet
+        found = False   # False because name isn't found yet
 
         try:
             with open("student_info.txt", "r") as file:
@@ -177,7 +176,7 @@ class Course:
                 if f"'name': '{chosen_course}'" in line:
                     self.student_courses[student_number] = chosen_course
                     with open("student_courses_info.txt", "a") as file:
-                        file.write(str(self.student_courses) + "\n")
+                        file.write(str({student_number: chosen_course}) + "\n")
                     print("Course registered")
                     break
             else:
@@ -248,7 +247,7 @@ class Course:
             for line in lines:
                 if f"'{student_number}'" in line:
                     print("This student is registered. Please select a course.")
-                    chosen_course = input("Please select a course:")
+                    chosen_course = input("Please select a course: ")
                     self.choose_courses(chosen_course, student_number)
                     break
             else:
@@ -260,7 +259,7 @@ class Course:
     def unselect_course(self, student_number):
         """ This method lets a student unregister to a course, provided they have first registered in it """
         unregistered_course = input(
-            "Enter the course name you want to unregister from:")
+            "Enter the course name you want to unregister from: ")
         try:
             with open("student_courses_info.txt", "r") as file:
                 lines = file.readlines()
@@ -360,8 +359,7 @@ class Instructor:
             for line in lines:
                 if f"'name': '{prof_name}'" in line:
                     print("This professor is registered.")
-                    # Only storing professor name for now
-                    self.professor_courses[prof_name] = None
+                    self.professor_courses[prof_name] = None  # Only storing professor name for now
                     break
             else:
                 print("Professor not found. Please register this professor first.")
@@ -380,7 +378,8 @@ class Instructor:
                 return
 
             with open("professor_courses_info.txt", "a") as file3:
-                file3.write(str(self.professor_courses) + "\n")
+                file3.write(str({prof_name: course_name}) + "\n")
+            print('This professor is assigned this course.')
 
         except FileNotFoundError:
             print(
@@ -490,9 +489,8 @@ class Enrollment:
                         print(
                             "This student is registered in this course. please enter the following details:-")
                         percentage = float(
-                            input("Enter your marks in this course:"))
-                        full_name = input("Enter your full name:")
-                        print("Student registered in this course along with grade.")
+                            input("Enter your marks in this course: "))
+                        full_name = input("Enter your full name: ")
                         self.register_student_with_grade(
                             full_name, chosen_course, percentage)
                         break
@@ -531,6 +529,7 @@ class Enrollment:
 
         with open("student_grades_info.txt", "a") as file:
             file.write(str(self.student_grades) + "\n")
+        print("Student registered in this course along with grade.")
 
     # METHOD TO DISPLAY STORED DATA
     @staticmethod
@@ -559,7 +558,7 @@ class Enrollment:
                 if f"'name': '{full_name}'" in line:
                     print("This student is registered.")
                     course_name = input(
-                        "Enter the course you want to check if you passed in:")
+                        "Enter the course you want to check if you passed in: ")
                     if f"'course': '{course_name}'" in line:
                         print("This student is registered with this course")
                         splitted_line = line.split("'grade': ")
