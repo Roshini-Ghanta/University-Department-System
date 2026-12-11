@@ -175,6 +175,9 @@ def main():
             print('############# Thank you ####################')
             break
 
+        else:
+            print('Invalid choice. Please choose a number only from 1 to 20.')
+
 
 if __name__ == '__main__':
     main()

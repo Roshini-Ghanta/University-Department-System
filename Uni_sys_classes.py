@@ -415,12 +415,12 @@ class Instructor:
                 for line in lines:
                     if f"'name': '{prof_name}'" not in line:
                         file2.write(line)
-                else:
-                    found = True
+                    else:
+                        found = True
             if found == True:
                 print("Professor removed.")
             else:
-                print("Professor not found")
+                print("Professor not found.")
 
         except FileNotFoundError:
             print("File not found. Please register a professor first.")
@@ -570,7 +570,7 @@ class Enrollment:
                             print("You failed in this course.")
                     else:
                         print("Please register with this course first.")
-                break
+                    break
             else:
                 print("This student is not registered. Please register first.")
         except FileNotFoundError:
